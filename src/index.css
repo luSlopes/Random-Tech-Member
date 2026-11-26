@@ -2,11 +2,14 @@
 
 @theme {
   --breakpoint-mobile: 573px;
+  --breakpoint-tablet: 1025px;
 }
+
+@custom-variant ipad-pro (@media (min-width: 1024px) and (max-width: 1366px));
 
 .layout {
   display: grid;
-  grid-template-rows: 250px 40px 1fr;
+  grid-template-rows: 250px auto 1fr;
   justify-items: center;
   align-items: center;
 }
@@ -27,7 +30,34 @@
     transform: rotate(360deg);
   }
 }
+@media (min-width: 1024px) and (max-width: 1366px) {
+  .logo {
+    position: absolute;
+    left: 28px;
+    top: 28px;
+    width: 80px;
+    height: auto;
+  }
+}
+
+@media (max-width: theme(--breakpoint-tablet)) {
+  .logo {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    width: 64px;
+    height: auto;
+  }
+}
+
 @media (max-width: theme(--breakpoint-mobile)) {
+  .layout {
+    grid-template-rows: auto auto 1fr;
+    row-gap: 36px;
+    align-items: start;
+    padding: 68px 16px 40px;
+  }
+
   .logo {
     position: absolute;
     left: 10px;
