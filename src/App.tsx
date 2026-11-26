@@ -9,10 +9,14 @@ import FocusImg from "@assets/Focus-logo.png";
 export function App() {
   const [techMember, setTechMember] = useState<TechMember | null>(null);
   const [isClicked, setIsClicked] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const chooseTechMember = () => {
+    if (isLoading) return;
+
     setIsClicked(true);
     setTimeout(() => setIsClicked(false), 200);
+    setIsLoading(true);
 
     //Lógica de geração, impedir que o membro gerado seja o mesmo do atual
     let generatedTechMember = null;
@@ -41,26 +45,43 @@ export function App() {
       </header>
       <button
         type="button"
+        disabled={isLoading}
         className={`${
           isClicked ? "bg-green-500" : "bg-green-400"
-        } w-[240px] h-[50px] ipad-pro:w-[270px] ipad-pro:h-[56px] ipad-pro:text-xl max-mobile:w-[250px] max-mobile:h-[54px] text-lg font-medium rounded-2xl hover:bg-green-500 active:bg-green-500 transition-colors cursor-pointer shadow-2xl`}
+        } w-[240px] h-[50px] ipad-pro:w-[270px] ipad-pro:h-[56px] ipad-pro:text-xl max-mobile:w-[250px] max-mobile:h-[54px] text-lg font-medium rounded-2xl hover:bg-green-500 active:bg-green-500 transition-colors cursor-pointer shadow-2xl disabled:opacity-60 disabled:cursor-not-allowed`}
         onClick={() => chooseTechMember()}
       >
         Gerar
       </button>
-      <main className="flex gap-[100px] max-tablet:gap-12 ipad-pro:gap-16 items-center max-mobile:flex-col max-mobile:gap-10 max-mobile:w-full">
-        {techMember === null ? undefined : (
-          <>
+      <main className="flex gap-[100px] max-tablet:gap-12 ipad-pro:gap-16 items-center justify-center max-mobile:flex-col max-mobile:gap-10 max-mobile:w-full">
+        {isLoading && (
+          <div
+            role="status"
+            aria-label="Carregando membro"
+            className="w-14 h-14 rounded-full border-4 border-blue-500 border-t-transparent animate-spin"
+          />
+        )}
+        {techMember !== null && (
+          <div
+            className={
+              isLoading
+                ? "opacity-0 absolute pointer-events-none"
+                : "contents"
+            }
+          >
             <PictureCard
+              key={techMember.imgUrl}
               pictureUrl={techMember.imgUrl}
               name={techMember.name}
+              onLoad={() => setIsLoading(false)}
+              onError={() => setIsLoading(false)}
             />
             <InfoCard
               name={techMember.name}
               onCompanySince={techMember.onCompanySince}
               role={techMember.role}
             />
-          </>
+          </div>
         )}
       </main>
     </div>
